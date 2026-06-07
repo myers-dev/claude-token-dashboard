@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.DS_Store
+.*.png
+# Accumulated usage history (machine-local state, not code).
+# It's your data — back it up if you care about long-term history.
+data/

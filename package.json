@@ -1,0 +1,17 @@
+{
+  "name": "claude-token-dashboard",
+  "version": "1.0.0",
+  "description": "GitHub-style contribution heatmap of your local Claude Code token usage (subscription-friendly, no API key).",
+  "type": "module",
+  "bin": {
+    "token-dashboard": "src/server.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "report": "node src/report.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

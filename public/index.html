@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Claude Token Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <div>
+        <h1>Claude Token Dashboard</h1>
+        <div class="sub" id="subtitle">Loading your Claude Code usage…</div>
+      </div>
+      <a class="link-btn" href="https://claude.ai/settings/usage" target="_blank" rel="noopener noreferrer">
+        Claude usage <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="cards" id="cards"></div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <h2 style="margin:0">Activity</h2>
+        <label class="model-filter">
+          <span class="sr-only">Model</span>
+          <select id="model-select" aria-label="Filter heatmap by model">
+            <option value="all">All models</option>
+          </select>
+        </label>
+        <div class="spacer"></div>
+        <button class="metric active" data-metric="totalTokens">Tokens</button>
+        <button class="metric" data-metric="cost">Cost</button>
+        <button class="metric" data-metric="messages">Messages</button>
+      </div>
+      <div class="heatmap-scroll">
+        <div class="months" id="months"></div>
+        <div class="heatmap" id="heatmap"></div>
+      </div>
+      <div class="legend">
+        Less
+        <span class="heat-cell"></span>
+        <span class="heat-cell l1"></span>
+        <span class="heat-cell l2"></span>
+        <span class="heat-cell l3"></span>
+        <span class="heat-cell l4"></span>
+        More
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>By model</h2>
+        <span class="hint">total tokens per model · tap one for its project breakdown</span>
+      </div>
+      <div id="models"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>By project</h2>
+        <span class="hint">tap a project for its model breakdown</span>
+      </div>
+      <div id="projects"></div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <div id="tip"></div>
+
+  <!-- Drill-down modal -->
+  <div id="overlay" hidden>
+    <div id="modal" role="dialog" aria-modal="true">
+      <button id="modal-close" aria-label="Close">&times;</button>
+      <div id="modal-title"></div>
+      <div id="modal-stats" class="modal-stats"></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
